@@ -36,6 +36,10 @@ class Studio:
         l = self.lines[line - 1]; h = [s for w, s in l["words"] if w.lower().startswith(word.lower())]
         if len(h) <= n: raise SystemExit(f'no word "{word}" in line {line}')
         return h[n]
+    def frame(self, t): return round(t * 30) + 1                          # second -> frame, for the keyframed moves in s3d and human
+    def beats(self):
+        """the script as s3d.when() reads it: s3d.when(B, 0, "dig") = the frame on which line 1 says "dig" """
+        return [dict(i=i, text=" ".join(w for w, _ in l["words"]), fs=self.frame(l["t0"]), fe=self.frame(l["t1"]), words=[dict(w=w, s=s) for w, s in l["words"]]) for i, l in enumerate(self.lines)]
     def light(self, kind, at, aim, power, color=(1, 1, 1), size=1.0):
         d = bpy.data.lights.new(kind, kind); d.energy = power; d.color = color; o = bpy.data.objects.new(kind, d); self.sc.collection.objects.link(o); o.location = at; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (V(aim) - V(at)).to_track_quat("-Z", "Y")
         if kind == "SUN": d.angle = math.radians(2)
@@ -46,15 +50,19 @@ class Studio:
     def look(self, pos, target, fov=30, focus=None, fstop=2.8, roll=0):
         """fov is vertical. Visible width at distance d is 1.125 * d * tan(fov / 2)."""
         pos, target = V(pos), V(target); c = self.cam.data; q = (target - pos).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), math.radians(roll)); self.cam.matrix_world = Matrix.LocRotScale(pos, q, None); c.angle_y = math.radians(fov); c.dof.focus_distance = max(.05, (V(focus or target) - pos).length); c.dof.aperture_fstop = fstop
-    def run(self, update):
-        a = sys.argv[sys.argv.index("--") + 1:]; mode, out, pct, samples = a[0], a[1], int(a[2]), int(a[3]); sc = self.sc; sc.render.resolution_percentage = pct; sc.eevee.taa_render_samples = samples; os.makedirs(out, exist_ok=True)
+    def run(self, update=None):
+        """update(t, line, u) sets the picture; leave it out when everything is keyframed (s3d, human)"""
+        a = sys.argv[sys.argv.index("--") + 1:]; mode, out, pct, samples = a[0], a[1], int(a[2]), int(a[3]); sc = self.sc; update = update or (lambda *x: None); sc.render.resolution_percentage = pct; sc.eevee.taa_render_samples = samples; os.makedirs(out, exist_ok=True)
         def when(s):
             if s[0] == "t": return float(s[1:])
             i, _, k = s.partition("@"); l = self.lines[int(i) - 1]; return l["t0"] + (l["t1"] - l["t0"]) * float(k or .6)
-        jobs = [(f"f{i:05d}", i / 30) for i in range(round(self.tm["duration"] * 30))] if mode == "film" else [(s, when(s)) for s in a[4].split(",")]
+        jobs = [(f"f{i:05d}", i / 30) for i in range(0, round(self.tm["duration"] * 30), 5 if mode == "check" else 1)] if mode in ("film", "check") else [(s, when(s)) for s in a[4].split(",")]
         jobs = [j for j in jobs if mode != "film" or not os.path.exists(f"{out}/{j[0]}.jpg")]; t0 = time.time()
         for n, (name, t) in enumerate(jobs, 1):
-            i = max(k for k, l in enumerate(self.lines) if t >= l["t0"] - 1e-6 or k == 0); t1 = time.time(); update(t, i + 1, t - self.lines[i]["t0"]); bpy.context.view_layer.update(); t2 = time.time() - t1; sc.render.filepath = f"{out}/part.jpg"; bpy.ops.render.render(write_still=True); os.replace(f"{out}/part.jpg", f"{out}/{name}.jpg"); sp = (time.time() - t0) / n; print(f"FRAME {name} {n}/{len(jobs)} posing {t2:.1f} s, {sp:.1f} s each, {sp * (len(jobs) - n) / 60:.0f} min left", flush=True)
+            i = max(k for k, l in enumerate(self.lines) if t >= l["t0"] - 1e-6 or k == 0); t1 = time.time(); sc.frame_set(self.frame(t)); update(t, i + 1, t - self.lines[i]["t0"]); bpy.context.view_layer.update(); t2 = time.time() - t1
+            if mode == "check": continue
+            sc.render.filepath = f"{out}/part.jpg"; bpy.ops.render.render(write_still=True); os.replace(f"{out}/part.jpg", f"{out}/{name}.jpg"); sp = (time.time() - t0) / n; print(f"FRAME {name} {n}/{len(jobs)} posing {t2:.1f} s, {sp:.1f} s each, {sp * (len(jobs) - n) / 60:.0f} min left", flush=True)
+        if mode == "check": print(f"NOTE the scene builds and moves through {len(jobs)} moments without an error; nothing was rendered", flush=True)
 
 # ---- building blocks
 def group(name="g", at=(0, 0, 0), parent=None): o = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(o); o.location = at; o.parent = parent; return o

@@ -17,7 +17,7 @@ Or ask Claude: "read this README and set it up for me".
 
 ## Optional
 - **ElevenLabs** connector for the best voices (uses your own credits; a paid plan is needed for commercial use).
-- **Blender 5.3** for the Blender look. Set the `BLENDER` environment variable to `blender.exe`, install its MPFB extension, and add the free MakeHuman system assets pack (CC0). The Blender route makes stills; a full film through it has not been tested yet.
+- **Blender 5.3** for the Blender look. Set the `BLENDER` environment variable to `blender.exe`, install its MPFB extension, and add the free MakeHuman system assets pack (CC0). It includes two digging and cutaway stories (bunker, pool) from kylo-3d-shorts. The Blender route makes stills; a full film through it has not been tested yet.
 
 ## Good to know
 - Claude stops twice for your yes: after the script and after the stills.

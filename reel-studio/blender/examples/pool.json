@@ -1,0 +1,73 @@
+{
+ "title": "how a hole becomes a pool",
+ "lang": "en",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "tail": 2,
+ "vignette": 0.1,
+ "caption": {
+  "y": 1270,
+  "size": 76,
+  "highlight": "#ffd84a"
+ },
+ "lines": [
+  {
+   "id": "hole",
+   "say": "If you dig a hole in your backyard and fill it with water, you have a pool."
+  },
+  {
+   "id": "mud",
+   "say": "But the walls are just mud, and they cave in by the next morning."
+  },
+  {
+   "id": "concrete",
+   "say": "So you pour thick concrete walls with steel bars inside."
+  },
+  {
+   "id": "green",
+   "say": "But in a week, the water turns green."
+  },
+  {
+   "id": "pump",
+   "say": "So you add a pump and a filter. This is a filter."
+  },
+  {
+   "id": "cold",
+   "say": "But the water is freezing cold."
+  },
+  {
+   "id": "heater",
+   "say": "So you put a heater right next to it."
+  },
+  {
+   "id": "end",
+   "say": "Add a ladder and some lights. Congratulations, you have built a pool."
+  }
+ ],
+ "fx": {
+  "hits": [
+   [
+    "splash",
+    "hole",
+    "fill",
+    0.6,
+    0
+   ],
+   [
+    "slam",
+    "concrete",
+    "pour",
+    0.6,
+    0.3
+   ],
+   [
+    "thud",
+    "pump",
+    "pump",
+    0.5,
+    0.2
+   ]
+  ]
+ },
+ "audio": []
+}

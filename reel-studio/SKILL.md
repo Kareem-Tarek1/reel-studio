@@ -20,7 +20,7 @@ Branches:
 |---|---|---|
 | **realistic** | "How you invented X", "You build it", everyday people | `references/look.md` |
 
-Route: three.js (steps below). When the user asks for Blender, read `references/blender.md`: it replaces the setup, scene, stills and render parts of steps 4-8, and has its own people. AI video generators only when the user asks; they cost money.
+Route: three.js (steps below). When the user asks for Blender, read `references/blender.md`: it replaces the setup, scene, stills and render parts of steps 4-8, has its own people, and holds the digging and cutaway stories (ground cut open, a hole becoming a bunker or a pool). AI video generators only when the user asks; they cost money.
 
 ## Skills to load
 1. `content-principles`, if installed, before any idea or line of script.

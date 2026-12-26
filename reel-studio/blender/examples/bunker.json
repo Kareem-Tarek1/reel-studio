@@ -1,0 +1,73 @@
+{
+ "title": "how a hole becomes a bunker",
+ "lang": "en",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "tail": 2,
+ "vignette": 0.1,
+ "caption": {
+  "y": 1270,
+  "size": 76,
+  "highlight": "#ffd84a"
+ },
+ "lines": [
+  {
+   "id": "hole",
+   "say": "If you dig a hole in your backyard and climb inside, you have a shelter."
+  },
+  {
+   "id": "rain",
+   "say": "But when it rains, the mud walls cave in on you."
+  },
+  {
+   "id": "container",
+   "say": "So you lower a steel shipping container into the hole."
+  },
+  {
+   "id": "ladder",
+   "say": "Cut a hatch in the roof, and add a ladder to climb down."
+  },
+  {
+   "id": "air",
+   "say": "But after an hour, the air gets thick and hard to breathe."
+  },
+  {
+   "id": "vent",
+   "say": "So you run a vent pipe all the way up to the surface."
+  },
+  {
+   "id": "lamp",
+   "say": "Add a lamp, a bed, and enough canned food for a month."
+  },
+  {
+   "id": "end",
+   "say": "Congratulations, you have built a bunker."
+  }
+ ],
+ "fx": {
+  "hits": [
+   [
+    "thud",
+    "container",
+    "container",
+    0.7,
+    -0.1
+   ],
+   [
+    "creak",
+    "ladder",
+    "ladder",
+    0.5,
+    0
+   ],
+   [
+    "clink",
+    "lamp",
+    "lamp",
+    0.4,
+    0
+   ]
+  ]
+ },
+ "audio": []
+}

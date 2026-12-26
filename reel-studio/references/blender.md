@@ -1,4 +1,4 @@
-# Blender route (realistic look)
+# Blender route (realistic look, digging and cutaway stories)
 
 Real light, soft focus and people made in Blender. Use the `Actor` people here, not the three.js characters. Script, voice, captions, sound and checks are the same as in three.js.
 
@@ -29,7 +29,21 @@ Real light, soft focus and people made in Blender. Use the `Actor` people here, 
 - Indoors: `sun=0`, a warm area light on one side, a weak cool one on the other.
 - Focus on a head, not on a point in space, or faces go soft.
 
+## Digging and cutaway stories
+For "You build it" and "How a hole becomes X": the ground cut open like a cake, a hole dug on the spoken word, parts dropping in, a small worker doing the job. From kylo-3d-shorts (MIT).
+
+- **Start:** `<b> new bunker` (worker, 8 beats) or `<b> new pool` (no worker, 8 beats) in an empty folder: a finished story with its script. Keep the structure, write your own story. `<b> check` runs through the scene without rendering.
+- **Timing:** everything is keyframed on a word: `W(0, "dig")` is the frame where line 1 says "dig". An `s3d.when: WARNING` means the word is not in the script. End with `st.run()`; to mix in `Actor` people, pass `st.run(update)`.
+- **Ground:** `s3d.backyard()`, `g = s3d.ground_section(width=18)`, `s3d.dig(g, x, width, depth, start, end)`. The cut face is y = 0, the camera looks along +y, grass is z = .03.
+- **Parts:** `s3d.box`, `cylinder`, `hollow_box`, `ladder`, `rock`, `group`, then `drop_in`, `pop_in`, `slide_in`, `grow`, `shake`, `squash`, `shrink_out`, `color_to`, `tag` (small label).
+- **Worker:** `human.Human("Bob", outfit=human.WORKER, shovel=True)`, then `dig`, `walk`, `climb`, `jump`, `act`, `pose_at`, `hold`, `lie`. Simple figure, about 1.8 m: wide shots only. Close-ups use `Actor`.
+- **Camera:** `s3d.camera_cutaway`, then `cam_move` in and out between beats; hold each new part 1.5 s.
+- **Sound:** list the effects in reel.json "fx" as usual; the sfx names inside the moves are ignored here.
+- **First use downloads** about 90 MB of soil, wood and roof textures from Poly Haven (free, CC0), plus a few small props: ask first. Without them it falls back to plain colours.
+
+Checked by numbers on 26 Dec 2026 (hole depth, worker on the floor, camera), not yet seen as a picture: look hard at the first stills.
+
 ## Known flaws
 Grey patch inside a laughing mouth; dots along the hairline in sun; laughing eyes nearly shut. Frame around them (laugh from the side, or `mood("happy")`) until fixed.
 
-`blender/kylo` holds the `s3d`, `mh`, `acting` and `assets` helpers from kylo-3d-shorts (MIT).
+`blender/kylo` holds the `s3d`, `mh`, `acting`, `human` and `assets` helpers from kylo-3d-shorts (MIT).
