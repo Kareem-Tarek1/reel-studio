@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/jsm/"}}</script><style>body{margin:0}</style><canvas id=gl width=1080 height=1920></canvas><div id=ui></div><script type=module>
+// opened by scripts/snap.py. Name "7" = line 7 at 60 %, "7@.2" = line 7 at 20 %, "t3.4" = second 3.4
+import { build } from './scene.js'; const T = await fetch('timing.json').then(r => r.json()), r = await build(gl, ui, T);
+window.lines = T.lines.length;
+window.shot = async n => { if (n[0] === 't') { await r(+n.slice(1)); return ''; } const [a, k = .6] = n.split('@'), l = T.lines[a - 1]; await r(l.t0 + (l.t1 - l.t0) * k); return l.id; }; window.ready = 1;</script>

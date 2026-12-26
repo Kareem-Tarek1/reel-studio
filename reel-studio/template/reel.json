@@ -1,0 +1,45 @@
+{
+ "title": "example: how you invented the umbrella",
+ "lang": "en",
+ "voice": "am_puck",
+ "speed": 1.12,
+ "tail": 1.5,
+ "caption": {
+  "y": 1270,
+  "size": 76,
+  "highlight": "#ffd84a"
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "It's raining, and you're soaked."
+  },
+  {
+   "id": "fix",
+   "say": "So you hold a big leaf over your head."
+  },
+  {
+   "id": "but",
+   "say": "But your friend wants the leaf too."
+  }
+ ],
+ "fx": {
+  "hits": [
+   [
+    "splash",
+    "hook",
+    "soaked",
+    0.6,
+    0
+   ],
+   [
+    "boing",
+    "but",
+    "leaf",
+    0.5,
+    0
+   ]
+  ]
+ },
+ "audio": []
+}
